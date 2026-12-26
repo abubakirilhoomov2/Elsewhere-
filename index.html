@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10110f">
+  <title>Elsewhere — путешествия начинаются здесь</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="experience" aria-label="Интерактивный путеводитель Elsewhere">
+    <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Elsewhere — главная"><span class="brand-mark">e</span>elsewhere<span class="brand-period">.</span></a>
+      <span class="top-note">ЖУРНАЛ МЕСТ И ВПЕЧАТЛЕНИЙ</span>
+      <button class="map-toggle" id="mapToggle" type="button" aria-expanded="false"><span class="map-icon">⌖</span><span>Карта</span></button>
+    </header>
+
+    <aside class="country-rail" aria-label="Выберите страну">
+      <span class="rail-label">НАПРАВЛЕНИЯ</span>
+      <div class="country-list" id="countryList"></div>
+      <span class="rail-line"></span><span class="rail-index" id="railIndex">01 / 04</span>
+    </aside>
+
+    <section class="hero" aria-live="polite">
+      <div class="eyebrow"><span class="eyebrow-line"></span><span id="countryEyebrow">ФРАНЦИЯ · ЕВРОПА</span></div>
+      <div class="title-wrap"><h1 id="countryTitle">Франция</h1><p class="hero-subtitle" id="countrySubtitle">Искусство жить красиво</p></div>
+      <p class="hero-copy" id="countryCopy"></p>
+      <div class="hero-actions">
+        <button class="explore-button" id="exploreButton" type="button">Исследовать <span>↗</span></button>
+        <div class="country-meta"><span id="countryCitiesCount">04 ГОРОДА</span><span class="meta-dot"></span><span id="countryBestTime">ЛУЧШЕЕ ВРЕМЯ · МАЙ—СЕНТЯБРЬ</span></div>
+      </div>
+    </section>
+
+    <div class="location-stamp"><span class="stamp-dot"></span><span id="locationStamp">48°51′ N &nbsp; 2°21′ E</span><span class="stamp-rule"></span><span>НАШ ВЫБОР</span></div>
+
+    <section class="city-drawer" id="cityDrawer" aria-label="Города страны">
+      <div class="drawer-heading"><div><span class="drawer-kicker">В ЭТОЙ СТРАНЕ</span><h2>Выберите город</h2></div><span class="drawer-count" id="drawerCount">01 — 04</span></div>
+      <div class="city-list" id="cityList"></div>
+      <div class="drawer-foot"><span>ПРОКРУЧИВАЙТЕ, ЧТОБЫ ОТКРЫВАТЬ ГОРОДА</span><span>↘</span></div>
+    </section>
+
+    <section class="city-screen" id="cityScreen" aria-hidden="true">
+      <button class="back-button" id="backButton" type="button"><span>←</span> Все направления</button>
+      <div class="city-content"><div class="eyebrow"><span class="eyebrow-line"></span><span id="cityCountryLabel">ФРАНЦИЯ · ГОРОД 01</span></div><h2 id="cityTitle">Париж</h2><p id="cityDescription"></p><div class="city-detail" id="cityDetail"></div><div class="city-tags" id="cityTags"></div><button class="city-next" id="cityNext" type="button">Следующий город <span>→</span></button></div>
+      <div class="city-caption"><span id="cityCaption">ПАРИЖ, ФРАНЦИЯ</span><span>ELSEWHERE JOURNAL</span></div>
+    </section>
+
+    <section class="map-panel" id="mapPanel" aria-label="Карта направлений" aria-hidden="true">
+      <button class="map-close" id="mapClose" type="button" aria-label="Закрыть карту">×</button>
+      <div class="map-panel-head"><span class="drawer-kicker">КУДА ДАЛЬШЕ?</span><h2>Мир открыт.</h2><p>Выберите точку на карте или направление в списке.</p></div>
+      <svg class="world-map" viewBox="0 0 640 320" role="img" aria-label="Схематичная карта мира"><path class="continent" d="M57 76l35-27 49 8 26 25-8 21 22 15-13 25-31 3-12 25-28-5-13-30-25-11-8-25zm98 117 30-19 24 11 7 30-15 24-20-5-16-22zm127-156 23-18 43 10 13 19-15 20-27-4-11 15-18-3-13-18zm25 60 49-17 54 12 28 21-10 19-29 2-9 25-32 8-23-15-31 4-18-27 9-22zm59 112 20-15 22 10 11 23-24 20-19-9zm111-117 34-16 34 14 10 22-25 20-24-7-25 11-17-17z"/><path class="map-route" d="M177 121Q268 70 343 124T475 133"/><g class="map-pin" data-country="0" tabindex="0" role="button" aria-label="Франция"><circle cx="343" cy="124" r="7"/><text x="355" y="128">ФРАНЦИЯ</text></g><g class="map-pin" data-country="1" tabindex="0" role="button" aria-label="Япония"><circle cx="475" cy="133" r="7"/><text x="487" y="137">ЯПОНИЯ</text></g><g class="map-pin" data-country="2" tabindex="0" role="button" aria-label="Исландия"><circle cx="268" cy="86" r="7"/><text x="280" y="90">ИСЛАНДИЯ</text></g><g class="map-pin" data-country="3" tabindex="0" role="button" aria-label="Перу"><circle cx="177" cy="121" r="7"/><text x="189" y="125">ПЕРУ</text></g></svg>
+      <div class="map-country-list" id="mapCountryList"></div><span class="map-coordinates">ПЛАНЕТА ЗЕМЛЯ · 2025</span>
+    </section>
+
+    <footer class="bottom-bar"><div class="scroll-hint"><span class="wheel-icon">⌄</span><span>КОЛЁСИКО МЫШИ — СМЕНА НАПРАВЛЕНИЯ</span></div><div class="progress"><span class="progress-label" id="progressLabel">01</span><div class="progress-track"><span id="progressFill"></span></div><span class="progress-total">04</span></div><div class="social-note">СОБИРАЙТЕ СВОЮ ИСТОРИЮ <span>✳</span></div></footer>
+    <div class="transition-curtain" id="curtain" aria-hidden="true"></div>
+  </main>
+  <script src="./main.js"></script>
+</body>
+</html>
